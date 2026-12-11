@@ -1,16 +1,33 @@
 import os
+from Portfolio import Portfolio
 
 aviso = ""
+portfolios = {}
 
 
 def create_portfolio():
-    pass
+
+    os.system("clear")
+
+    portfolio_name = input("Write a name for your portfolio: ")
+    portfolio_name = portfolio_name.strip()
+
+    if not portfolio_name:
+        return "Choose a valid name"
+
+    elif portfolio_name not in portfolios:
+        portfolios[portfolio_name] = Portfolio(name=portfolio_name)
+        return "Portfolio created successfully"
+
+    else:
+        return "This portfolio already exists"
 
 
 def open_portfolio():
     pass
 
-#Menu
+
+# Menu
 while True:
     os.system("clear")
 
@@ -28,7 +45,7 @@ Choose an option: """)
 
     match option:
         case "1":
-            create_portfolio()
+            aviso = create_portfolio()
         case "2":
             open_portfolio()
         case "3":
