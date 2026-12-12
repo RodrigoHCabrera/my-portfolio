@@ -40,7 +40,8 @@ def menu_porfolio(portfolio: Portfolio):
 
         option = input("""
 1.Deposit cash
-2.Back
+2.Withdraw cash
+3.Back
 
 Choose an option: """)
 
@@ -58,8 +59,21 @@ Choose an option: """)
                     aviso = str(e)
                 except InvalidOperation:
                     aviso = "Enter a valid number (use . for decimals!)"
-
             case "2":
+                os.system("clear")
+
+                cash_withdrawn = input("Enter the quantity: ")
+
+                try:
+                    cash_withdrawn = Decimal(cash_withdrawn)
+                    portfolio.withdraw(cash_withdrawn)
+
+                except ValueError as e:
+                    aviso = str(e)
+                except InvalidOperation:
+                    aviso = "Enter a valid number (use . for decimals!)"
+
+            case "3":
                 break
             case _:
                 aviso = "\nChoose a valid option, try again!"
