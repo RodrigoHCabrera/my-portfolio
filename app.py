@@ -1,6 +1,6 @@
 import os
 from Portfolio import Portfolio
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal, ROUND_HALF_EVEN, InvalidOperation
 
 aviso = ""
 portfolios = {}
@@ -49,8 +49,16 @@ Choose an option: """)
                 os.system("clear")
 
                 cash_deposited = input("Enter the quantity: ")
-                cash_deposited = Decimal(cash_deposited)
-                portfolio.deposit(cash_deposited)
+
+                try:
+                    cash_deposited = Decimal(cash_deposited)
+                    portfolio.deposit(cash_deposited)
+
+                except ValueError as e:
+                    aviso = str(e)
+                except InvalidOperation:
+                    aviso = "Enter a valid number (use . for decimals!"
+
             case "2":
                 break
             case _:
