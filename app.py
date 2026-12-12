@@ -1,5 +1,6 @@
 import os
 from Portfolio import Portfolio
+from decimal import Decimal, ROUND_HALF_EVEN
 
 aviso = ""
 portfolios = {}
@@ -23,6 +24,39 @@ def create_portfolio():
         return "This portfolio already exists"
 
 
+def menu_porfolio(portfolio: Portfolio):
+
+    aviso = ""
+
+    while True:
+        os.system("clear")
+
+        if aviso:
+            print(aviso)
+            aviso = ""
+
+        print(f"Portfolio: {portfolio.name}")
+        print(f"Cash: {portfolio.cash}")
+
+        option = input("""
+1.Deposit cash
+2.Back
+
+Choose an option: """)
+
+        match option:
+            case "1":
+                os.system("clear")
+
+                cash_deposited = input("Enter the quantity: ")
+                cash_deposited = Decimal(cash_deposited)
+                portfolio.deposit(cash_deposited)
+            case "2":
+                break
+            case _:
+                aviso = "\nChoose a valid option, try again!"
+
+
 def open_portfolio():
 
     os.system("clear")
@@ -33,16 +67,19 @@ def open_portfolio():
         for number, portfolio_name in enumerate(portfolios, start=1):
             print(f"{number}. {portfolio_name}")
 
+    print("\n(press Enter to go back)")
+
     portfolio_name = input("\nChoose a portfolio: ")
+
     portfolio_name = portfolio_name.strip()
 
-    if portfolio_name not in portfolios:
+    if not portfolio_name:
+        return
+    elif portfolio_name not in portfolios:
         return "Choose a valid option!"
     else:
         portfolio = portfolios[portfolio_name]
-        print(f"{portfolio.name}")
-        print(f"{portfolio.cash}")
-        input("press enter to continue...")
+        menu_porfolio(portfolio)
 
 
 # Menu
