@@ -57,7 +57,7 @@ Choose an option: """)
                 except ValueError as e:
                     aviso = str(e)
                 except InvalidOperation:
-                    aviso = "Enter a valid number (use . for decimals!"
+                    aviso = "Enter a valid number (use . for decimals!)"
 
             case "2":
                 break

@@ -11,7 +11,7 @@ class Portfolio:
 
         if deposit_value <= 0 or deposit_value.is_infinite():
             raise ValueError(
-                f"The value is not valid {deposit_value}, it cant be 0 or negative"
+                f"Invalid amount: {deposit_value}. It must be a positive, finite number."
             )
         else:
             self.cash = self.cash + deposit_value
