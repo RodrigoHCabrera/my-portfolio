@@ -59,27 +59,34 @@ Choose an option: """)
 
 def open_portfolio():
 
-    os.system("clear")
+    aviso = ""
 
-    if not portfolios:
-        return "The list of porfolios is empty, create a new one!"
-    else:
-        for number, portfolio_name in enumerate(portfolios, start=1):
-            print(f"{number}. {portfolio_name}")
+    while True:
+        os.system("clear")
 
-    print("\n(press Enter to go back)")
+        if aviso:
+            print(aviso)
+            aviso = ""
 
-    portfolio_name = input("\nChoose a portfolio: ")
+        if not portfolios:
+            return "The list of porfolios is empty, create a new one!"
+        else:
+            for number, portfolio_name in enumerate(portfolios, start=1):
+                print(f"{number}. {portfolio_name}")
 
-    portfolio_name = portfolio_name.strip()
+        print("\n(press Enter to go back)")
 
-    if not portfolio_name:
-        return
-    elif portfolio_name not in portfolios:
-        return "Choose a valid option!"
-    else:
-        portfolio = portfolios[portfolio_name]
-        menu_porfolio(portfolio)
+        portfolio_name = input("\nChoose a portfolio: ")
+
+        portfolio_name = portfolio_name.strip()
+
+        if not portfolio_name:
+            break
+        elif portfolio_name not in portfolios:
+            aviso = "Choose a valid option, try again!\n"
+        else:
+            portfolio = portfolios[portfolio_name]
+            menu_porfolio(portfolio)
 
 
 # Menu
