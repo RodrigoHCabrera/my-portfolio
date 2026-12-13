@@ -7,24 +7,22 @@ class Portfolio:
         self.cash = Decimal(0)
         self.name = name
 
-    def deposit(self, deposited_value):
-
-        if deposited_value <= 0 or deposited_value.is_infinite():
+    def _validate_amount(self, amount):
+        if amount <= 0 or amount.is_infinite():
             raise ValueError(
-                f"Invalid amount: {deposited_value}. It must be a positive, finite number."
+                f"Invalid amount: {amount}. It must be a positive, finite number."
             )
-        else:
-            self.cash = self.cash + deposited_value
+
+    def deposit(self, deposited_value):
+        self._validate_amount(deposited_value)
+        self.cash = self.cash + deposited_value
 
     def withdraw(self, withdrawal_value):
 
-        if withdrawal_value <= 0 or withdrawal_value.is_infinite():
-            raise ValueError(
-                f"Invalid amount: {withdrawal_value}. It must be a positive, finite number."
-            )
-        elif withdrawal_value > self.cash:
+        self._validate_amount(withdrawal_value)
+        if withdrawal_value > self.cash:
             raise ValueError(
                 f"Invalid amount: {withdrawal_value}. It can't exceed your cash amount {self.cash}.\n"
             )
-        else:
-            self.cash = self.cash - withdrawal_value
+
+        self.cash = self.cash - withdrawal_value
