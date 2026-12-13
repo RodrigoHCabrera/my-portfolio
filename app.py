@@ -111,7 +111,7 @@ def open_portfolio():
             menu_porfolio(portfolio)
 
 
-# Menu
+# Main Menu
 while True:
     os.system("clear")
 
