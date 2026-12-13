@@ -1,5 +1,5 @@
 import os
-from Portfolio import Portfolio
+from portfolio import Portfolio
 from decimal import Decimal, ROUND_HALF_EVEN, InvalidOperation
 
 aviso = ""
