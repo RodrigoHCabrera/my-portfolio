@@ -1,0 +1,17 @@
+[
+    {
+        "name": "PETR4",
+        "asset_type": "Stock",
+        "current_price": "20"
+    },
+    {
+        "name": "BTC-BRL",
+        "asset_type": "Crypto",
+        "current_price": "100"
+    },
+    {
+        "name": "XPML11",
+        "asset_type": "REIT",
+        "current_price": "12"
+    }
+]
