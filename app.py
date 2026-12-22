@@ -1,6 +1,6 @@
 import os
 from portfolio import Portfolio
-from decimal import Decimal, ROUND_HALF_EVEN, InvalidOperation
+from decimal import Decimal, InvalidOperation
 
 aviso = ""
 portfolios = {}
