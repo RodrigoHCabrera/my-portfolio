@@ -60,7 +60,7 @@ def menu_market():
             aviso = str(e)
 
 
-def menu_porfolio(portfolio: Portfolio):
+def menu_portfolio(portfolio: Portfolio):
 
     aviso = ""
 
@@ -148,7 +148,7 @@ def open_portfolio():
             aviso = "Choose a valid option, try again!\n"
         else:
             portfolio = portfolios[portfolio_name]
-            menu_porfolio(portfolio)
+            menu_portfolio(portfolio)
 
 
 # Main Menu
