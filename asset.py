@@ -32,9 +32,10 @@ class Asset:
 
     def info(self):
         info_details = f"""
-              Asset 
-              name: {self.name}
-              type: {self.asset_type}
-              price: {self.current_price}
+Asset
+--------------------------
+name: {self.name}
+type: {self.asset_type}
+price: {self.current_price}
               """
         return info_details
