@@ -1,11 +1,11 @@
 import json
-from asset import Asset
+from domain.asset import Asset
 
 
 class Market:
 
     def read_data(self):
-        with open("market_assets.json", encoding="utf-8") as file:
+        with open("data/market_assets.json", encoding="utf-8") as file:
             raw_assets = json.load(file)
         for item in raw_assets:
             asset = Asset(**item)

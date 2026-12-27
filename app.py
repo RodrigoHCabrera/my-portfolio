@@ -1,6 +1,6 @@
 import os
-from market import Market
-from portfolio import Portfolio
+from domain.market import Market
+from domain.portfolio import Portfolio
 from decimal import Decimal, InvalidOperation
 
 aviso = ""
