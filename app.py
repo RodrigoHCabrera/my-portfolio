@@ -4,6 +4,7 @@ from domain.portfolio import Portfolio
 from decimal import Decimal, InvalidOperation
 
 from domain.portfolio_repository import PortfolioRepository
+from ui.market.market_screens import menu_market
 
 aviso = ""
 portfolios = PortfolioRepository()
@@ -22,39 +23,6 @@ def create_portfolio():
 
     except ValueError as e:
         return str(e)
-
-
-def menu_market():
-
-    aviso = ""
-
-    while True:
-        os.system("clear")
-
-        if aviso:
-            print(aviso)
-            aviso = ""
-
-        for number, asset_name in enumerate(market.list_catalog(), start=1):
-            print(f"{number}. {asset_name}")
-
-        print("\n(press Enter to go back)")
-
-        try:
-            asset = input("\nChoose an asset: ")
-            if not asset:
-                break
-
-            asset = asset.strip().upper()
-
-            asset = market.open_asset(asset)
-
-            print(asset.info())
-
-            input("\n(press Enter to go continue)")
-
-        except ValueError as e:
-            aviso = str(e)
 
 
 def menu_portfolio(portfolio: Portfolio):
@@ -108,7 +76,7 @@ Choose an option: """)
                     aviso = "Enter a valid number (use . for decimals!)"
 
             case "3":
-                menu_market()
+                menu_market(market=market)
 
             case "4":
                 break
