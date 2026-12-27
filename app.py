@@ -3,8 +3,10 @@ from domain.market import Market
 from domain.portfolio import Portfolio
 from decimal import Decimal, InvalidOperation
 
+from domain.portfolio_repository import PortfolioRepository
+
 aviso = ""
-portfolios = {}
+portfolios = PortfolioRepository()
 market = Market()
 
 
@@ -13,17 +15,13 @@ def create_portfolio():
     os.system("clear")
 
     portfolio_name = input("Write a name for your portfolio: ")
-    portfolio_name = portfolio_name.strip()
 
-    if not portfolio_name:
-        return "Choose a valid name!"
-
-    elif portfolio_name not in portfolios:
-        portfolios[portfolio_name] = Portfolio(name=portfolio_name)
+    try:
+        portfolios.create_portfolio(portfolio_name=portfolio_name)
         return "Portfolio created successfully!"
 
-    else:
-        return "This portfolio already exists"
+    except ValueError as e:
+        return str(e)
 
 
 def menu_market():
@@ -52,9 +50,8 @@ def menu_market():
             asset = market.open_asset(asset)
 
             print(asset.info())
-            
-            input("\n(press Enter to go continue)")
 
+            input("\n(press Enter to go continue)")
 
         except ValueError as e:
             aviso = str(e)
@@ -130,25 +127,24 @@ def open_portfolio():
             print(aviso)
             aviso = ""
 
-        if not portfolios:
-            return "The list of porfolios is empty, create a new one!"
-        else:
-            for number, portfolio_name in enumerate(portfolios, start=1):
-                print(f"{number}. {portfolio_name}")
+        portfolio_name_list = portfolios.list_portfolios()
+        if not portfolio_name_list:
+            return "No portfolios yet. Create one first!"
+        for number, portfolio_name in enumerate(portfolio_name_list, start=1):
+            print(f"{number}. {portfolio_name}")
 
         print("\n(press Enter to go back)")
 
         portfolio_name = input("\nChoose a portfolio: ")
 
-        portfolio_name = portfolio_name.strip()
-
         if not portfolio_name:
             break
-        elif portfolio_name not in portfolios:
-            aviso = "Choose a valid option, try again!\n"
-        else:
-            portfolio = portfolios[portfolio_name]
+
+        try:
+            portfolio = portfolios.open_portfolio(portfolio_name=portfolio_name)
             menu_portfolio(portfolio)
+        except ValueError as e:
+            aviso = str(e)
 
 
 # Main Menu
