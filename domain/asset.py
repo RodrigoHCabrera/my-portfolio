@@ -1,15 +1,11 @@
 from decimal import Decimal
 
+from domain.utils import _validate_amount
+
 
 class Asset:
 
     valid_types = ["crypto", "reit", "stock"]
-
-    def _validate_amount(self, amount):
-        if amount <= 0 or amount.is_infinite():
-            raise ValueError(
-                f"Invalid amount: {amount}. It must be a positive, finite number."
-            )
 
     def __init__(self, name, asset_type, current_price):
 
@@ -26,16 +22,6 @@ class Asset:
 
         current_price = Decimal(current_price)
 
-        self._validate_amount(current_price)
+        _validate_amount(current_price)
 
         self.current_price = current_price
-
-    def info(self):
-        info_details = f"""
-Asset
---------------------------
-name: {self.name}
-type: {self.asset_type}
-price: {self.current_price}
-              """
-        return info_details
