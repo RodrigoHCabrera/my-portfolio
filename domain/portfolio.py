@@ -10,7 +10,7 @@ class Portfolio:
     def __init__(self, name):
         self.cash = Decimal(0)
         self.name = name
-        self.positions = {}
+        self.positions: dict[str, Position] = {}
 
     def deposit(self, deposited_value):
         _validate_amount(deposited_value)
@@ -30,13 +30,11 @@ class Portfolio:
         current_price = asset.current_price
         _validate_amount(quantity)
 
-        int_q = Decimal.to_integral_value(quantity)
-        if int_q == quantity:
-            q_isint = True
-        else:
-            q_isint = False
+        int_q = quantity.to_integral_value()
 
-        if asset.fractional == False and q_isint == False:
+        q_isint = int_q == quantity
+
+        if not asset.fractional and not q_isint:
             raise ValueError(
                 f"{asset.name} can't be bought in fractions. Enter a whole quantity.\n"
             )
@@ -47,10 +45,10 @@ class Portfolio:
             raise ValueError(
                 f"Not enough cash: this purchase costs {total_cost} and you have {self.cash}.\n"
             )
-        else:
-            self.cash = self.cash - total_cost
 
-        if asset.name not in self.positions.keys():
+        self.cash = self.cash - total_cost
+
+        if asset.name not in self.positions:
             self.positions[asset.name] = Position(asset)
 
         position = self.positions[asset.name]
