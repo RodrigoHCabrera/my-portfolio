@@ -24,7 +24,7 @@ def menu_market(context: AppContext):
         for number, asset_name in enumerate(context.market.list_catalog(), start=1):
             print(f"{number}. {asset_name}")
 
-        print("\n(press Enter to go back)")
+        print("\n(press Enter to back)")
 
         try:
             asset = input("\nChoose an asset: ")
