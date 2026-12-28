@@ -28,10 +28,11 @@ def menu_market(context: AppContext):
 
         try:
             asset = input("\nChoose an asset: ")
-            if not asset:
-                break
 
             asset = asset.strip().upper()
+
+            if not asset:
+                break
 
             asset = context.market.open_asset(asset)
 
