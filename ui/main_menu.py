@@ -1,9 +1,9 @@
-import os
 from domain.market import Market
 
 from domain.portfolio_repository import PortfolioRepository
 from ui.context import AppContext
 from ui.portfolio.portfolio_screens import create_portfolio, open_portfolio
+from ui.components import alert
 
 
 def main_menu():
@@ -15,11 +15,8 @@ def main_menu():
 
     # Main Menu
     while True:
-        os.system("clear")
 
-        if aviso:
-            print(aviso)
-            aviso = ""
+        aviso = alert(aviso)
 
         option = input("""
 Welcome to your portfolio manager

@@ -1,6 +1,5 @@
-import os
-
 from domain.asset import Asset
+from ui.components import alert
 from ui.context import AppContext
 
 
@@ -20,11 +19,7 @@ def menu_market(context: AppContext):
     aviso = ""
 
     while True:
-        os.system("clear")
-
-        if aviso:
-            print(aviso)
-            aviso = ""
+        aviso = alert(aviso)
 
         for number, asset_name in enumerate(context.market.list_catalog(), start=1):
             print(f"{number}. {asset_name}")

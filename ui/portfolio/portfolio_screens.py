@@ -1,9 +1,9 @@
-from decimal import Decimal, InvalidOperation
 import os
 
 from domain.portfolio import Portfolio
 from ui.context import AppContext
 from ui.market.market_screens import menu_market
+from ui.components import alert, ask_number
 
 
 def create_portfolio(context: AppContext):
@@ -25,11 +25,8 @@ def menu_portfolio(portfolio: Portfolio, context: AppContext):
     aviso = ""
 
     while True:
-        os.system("clear")
 
-        if aviso:
-            print(aviso)
-            aviso = ""
+        aviso = alert(aviso)
 
         print(f"Portfolio: {portfolio.name}")
         print(f"Cash: {portfolio.cash}")
@@ -44,32 +41,19 @@ Choose an option: """)
 
         match option:
             case "1":
-                os.system("clear")
-
-                cash_deposited = input("Enter the quantity: ")
-
                 try:
-                    cash_deposited = Decimal(cash_deposited)
+                    cash_deposited = ask_number()
                     portfolio.deposit(cash_deposited)
 
                 except ValueError as e:
                     aviso = str(e)
-                except InvalidOperation:
-                    aviso = "Enter a valid number (use . for decimals!)\n"
             case "2":
-                os.system("clear")
-
-                cash_withdrawn = input("Enter the quantity: ")
-
                 try:
-                    cash_withdrawn = Decimal(cash_withdrawn)
+                    cash_withdrawn = ask_number()
                     portfolio.withdraw(cash_withdrawn)
 
                 except ValueError as e:
                     aviso = str(e)
-                except InvalidOperation:
-                    aviso = "Enter a valid number (use . for decimals!)\n"
-
             case "3":
                 menu_market(context)
 
@@ -84,11 +68,7 @@ def open_portfolio(context: AppContext):
     aviso = ""
 
     while True:
-        os.system("clear")
-
-        if aviso:
-            print(aviso)
-            aviso = ""
+        aviso = alert(aviso)
 
         portfolio_name_list = context.repository.list_portfolios()
         if not portfolio_name_list:
