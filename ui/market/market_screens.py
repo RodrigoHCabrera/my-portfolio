@@ -1,3 +1,5 @@
+import os
+
 from domain.asset import Asset
 from domain.portfolio import Portfolio
 from ui.components import alert
@@ -5,13 +7,11 @@ from ui.context import AppContext
 
 
 def format_asset(asset: Asset):
-    asset = f"""
-Asset
+    asset = f"""Asset
 --------------------------
 name: {asset.name}
 type: {asset.asset_type}
-price: {asset.current_price}
-"""
+price: {asset.current_price}"""
     return asset
 
 
@@ -25,7 +25,7 @@ def menu_market(context: AppContext, portfolio: Portfolio):
         for number, asset_name in enumerate(context.market.list_catalog(), start=1):
             print(f"{number}. {asset_name}")
 
-        print("\n(press Enter to back)")
+        print("\n(press Enter to go back)")
 
         try:
             asset = input("\nChoose an asset: ")
@@ -37,11 +37,34 @@ def menu_market(context: AppContext, portfolio: Portfolio):
 
             asset = context.market.open_asset(asset)
 
-            asset_info = format_asset(asset)
-
-            print(asset_info)
-
-            input("\n(press Enter to continue)")
+            menu_asset(asset, portfolio)
 
         except ValueError as e:
             aviso = str(e)
+
+
+def menu_asset(asset: Asset, portfolio: Portfolio):
+
+    aviso = ""
+
+    while True:
+
+        aviso = alert(aviso)
+
+        asset_info = format_asset(asset)
+
+        print(asset_info)
+
+        option = input("""
+1.Buy
+2.Back
+
+Choose an option: """)
+
+        match option:
+            case "1":
+                pass
+            case "2":
+                break
+            case _:
+                aviso = "Choose a valid option, try again!\n"
