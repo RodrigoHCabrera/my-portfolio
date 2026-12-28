@@ -55,7 +55,7 @@ Choose an option: """)
                 except ValueError as e:
                     aviso = str(e)
             case "3":
-                menu_market(context)
+                menu_market(context, portfolio)
 
             case "4":
                 break

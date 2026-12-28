@@ -1,4 +1,5 @@
 from domain.asset import Asset
+from domain.portfolio import Portfolio
 from ui.components import alert
 from ui.context import AppContext
 
@@ -14,7 +15,7 @@ price: {asset.current_price}
     return asset
 
 
-def menu_market(context: AppContext):
+def menu_market(context: AppContext, portfolio: Portfolio):
 
     aviso = ""
 
