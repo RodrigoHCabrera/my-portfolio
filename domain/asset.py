@@ -32,3 +32,13 @@ class Asset:
             raise ValueError(
                 f"Invalid fractional value: {fractional}. It must be true or false."
             )
+
+    def validate_quantity(self, quantity):
+        int_q = quantity.to_integral_value()
+
+        q_isint = int_q == quantity
+
+        if not self.fractional and not q_isint:
+            raise ValueError(
+                f"{self.name} only accepts whole quantities. Enter a whole number.\n"
+            )

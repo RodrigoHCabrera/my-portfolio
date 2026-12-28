@@ -30,14 +30,7 @@ class Portfolio:
         current_price = asset.current_price
         _validate_amount(quantity)
 
-        int_q = quantity.to_integral_value()
-
-        q_isint = int_q == quantity
-
-        if not asset.fractional and not q_isint:
-            raise ValueError(
-                f"{asset.name} can't be bought in fractions. Enter a whole quantity.\n"
-            )
+        asset.validate_quantity(quantity)
 
         total_cost = quantity * current_price
 
