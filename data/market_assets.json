@@ -2,16 +2,19 @@
     {
         "name": "PETR4",
         "asset_type": "Stock",
-        "current_price": "20"
+        "current_price": "20",
+        "fractional": false
     },
     {
         "name": "BTC-BRL",
         "asset_type": "Crypto",
-        "current_price": "100"
+        "current_price": "100",
+        "fractional": true
     },
     {
         "name": "XPML11",
         "asset_type": "REIT",
-        "current_price": "12"
+        "current_price": "12",
+        "fractional": false
     }
 ]

@@ -7,7 +7,7 @@ class Asset:
 
     valid_types = ["crypto", "reit", "stock"]
 
-    def __init__(self, name, asset_type, current_price):
+    def __init__(self, name, asset_type, current_price, fractional):
 
         self.name = name
 
@@ -25,3 +25,10 @@ class Asset:
         _validate_amount(current_price)
 
         self.current_price = current_price
+
+        if isinstance(fractional, bool):
+            self.fractional = fractional
+        else:
+            raise ValueError(
+                f"Invalid fractional value: {fractional}. It must be true or false."
+            )
