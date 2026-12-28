@@ -29,6 +29,18 @@ class Portfolio:
     def buy(self, asset: Asset, quantity):
         current_price = asset.current_price
         _validate_amount(quantity)
+
+        int_q = Decimal.to_integral_value(quantity)
+        if int_q == quantity:
+            q_isint = True
+        else:
+            q_isint = False
+
+        if asset.fractional == False and q_isint == False:
+            raise ValueError(
+                f"{asset.name} can't be bought in fractions. Enter a whole quantity.\n"
+            )
+
         total_cost = quantity * current_price
 
         if total_cost > self.cash:
