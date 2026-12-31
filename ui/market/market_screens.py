@@ -1,8 +1,6 @@
-import os
-
 from domain.asset import Asset
 from domain.portfolio import Portfolio
-from ui.components import alert
+from ui.components import alert, ask_number
 from ui.context import AppContext
 
 
@@ -63,7 +61,14 @@ Choose an option: """)
 
         match option:
             case "1":
-                pass
+                try:
+                    quantity = ask_number()
+                    portfolio.buy(asset, quantity)
+
+                    aviso = f"Bought {quantity} {asset.name}!\n"
+
+                except ValueError as e:
+                    aviso = str(e)
             case "2":
                 break
             case _:
