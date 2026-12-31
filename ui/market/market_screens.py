@@ -9,7 +9,7 @@ def format_asset(asset: Asset):
 --------------------------
 name: {asset.name}
 type: {asset.asset_type}
-price: {asset.current_price}"""
+price: {asset.current_price}\n"""
     return asset
 
 
@@ -52,6 +52,15 @@ def menu_asset(asset: Asset, portfolio: Portfolio):
         asset_info = format_asset(asset)
 
         print(asset_info)
+
+        if asset.name in portfolio.positions:
+            asset_position = portfolio.positions[asset.name]
+
+            print(
+                f"\nYour position: {asset_position.quantity} @ {asset_position.avg_price:.2f}"
+            )
+
+        print(f"Cash available: {portfolio.cash}")
 
         option = input("""
 1.Buy
