@@ -6,10 +6,11 @@ The goal is to practice object-oriented programming and software design by build
 
 ## What it does today
 
-- Create portfolios and open them by name
-- Deposit and withdraw cash, with validation (no zero, negative or infinite amounts, no withdrawing more than you have)
-- Browse a market catalog of assets (stocks, REITs and crypto) with their current prices
-- Money is handled with `Decimal` instead of `float` to avoid rounding errors
+- Create portfolios, deposit and withdraw cash
+- Browse a market of stocks, REITs and crypto
+- Buy assets: whole units for stocks and REITs, fractions for crypto
+- See your position (quantity and average price) and cash on each asset
+- Money uses `Decimal` instead of `float` to avoid rounding errors
 
 ## How to run
 
@@ -29,33 +30,32 @@ Run it from inside the project folder, since the market reads `data/market_asset
 my-portfolio/
 ├── app.py                         # Entry point: starts the main menu
 ├── data/
-│   └── market_assets.json         # Sample market data (fixed prices for now)
+│   └── market_assets.json         # Sample market data (fixed prices, and whether each asset allows fractions)
 ├── domain/                        # Business rules (no print or input)
-│   ├── asset.py                   # Asset: name, type and current price, all validated
-│   ├── portfolio.py               # Portfolio: cash, deposits and withdrawals
+│   ├── asset.py                   # Asset: name, type, current price and fraction rule, all validated
+│   ├── position.py                # Position: how much you hold of one asset and its average price
+│   ├── portfolio.py               # Portfolio: cash, deposits, withdrawals and buying
 │   ├── portfolio_repository.py    # PortfolioRepository: creates, finds and lists portfolios
 │   ├── market.py                  # Market: loads the catalog and finds assets by ticker
 │   └── utils.py                   # Shared validation for amounts
 └── ui/                            # Terminal screens (user input and output)
+    ├── components.py              # Reusable screen pieces: messages and number input
     ├── context.py                 # AppContext: shares the repository and market with the screens
     ├── main_menu.py               # Main menu: creates the objects and runs the app
     ├── portfolio/
     │   └── portfolio_screens.py   # Create, open and manage a portfolio
     └── market/
-        └── market_screens.py      # Browse the catalog and view an asset
+        └── market_screens.py      # Browse the catalog, view an asset and buy it
 ```
 
 Imports always go from `ui` to `domain`, never the other way around.
 
 ## Design decisions
 
-- **The domain is separate from the interface.** Business rules live in `domain/` and never use `print` or `input`. The terminal screens live in `ui/`. This way a future API (or any other interface) can reuse the same rules without changing them.
-- **Classes validate and raise errors; the screens catch them and show a message.** The domain says that something went wrong; the interface decides how to show it.
-- **Portfolios are managed by a repository.** `PortfolioRepository` stores the portfolios and owns the rules for creating and finding them (no empty or duplicate names). When the project moves to SQLite, only this class will need to change.
-- **Shared objects are passed in, not created inside the screens.** The repository and the market are created once in the main menu and passed to the screens through `AppContext` (dependency injection). Each screen shows in its parameters what it depends on, and tests can pass in test objects.
-- **A single `Asset` class with a `type` attribute** instead of one subclass per asset type, because all types behave the same for now. If a type needs its own rules, it will move to inheritance.
-- **The current price lives in `Asset`.** The price you paid (average price) will live in the portfolio, because it belongs to you, not to the asset.
-- **The market loads its catalog into a dictionary** keyed by ticker, so each lookup is direct instead of searching a list.
+- Business rules live in `domain/` and never use `print` or `input`, so a future API can reuse them.
+- The domain raises errors with a clear message; the screens only show it.
+- Portfolios are stored by a repository, so moving to SQLite only changes that class.
+- A position keeps only the quantity and a weighted average price, not every order.
 
 ## Roadmap
 
@@ -63,7 +63,8 @@ Imports always go from `ui` to `domain`, never the other way around.
 - [x] Portfolios with cash, deposits and withdrawals
 - [x] Market catalog loaded from JSON
 - [x] Organize the code into layers (domain and ui) and a repository to manage portfolios
-- [ ] Buy assets (positions and average price)
+- [x] Buy assets (positions and average price)
+- [ ] List all positions in the portfolio
 - [ ] Sell assets (realized profit)
 - [ ] Portfolio value and unrealized profit
 - [ ] Tests with pytest
@@ -78,3 +79,5 @@ Imports always go from `ui` to `domain`, never the other way around.
 - Prices are fixed values from a JSON file
 - The program has to be run from the project folder (the JSON path is relative)
 - Portfolios are chosen by name only (choosing by number is planned)
+- Positions can only be seen one asset at a time, from the asset screen (a full list is planned)
+- Assets can't be sold yet
