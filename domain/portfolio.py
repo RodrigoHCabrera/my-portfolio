@@ -21,7 +21,7 @@ class Portfolio:
         _validate_amount(withdrawal_value)
         if withdrawal_value > self.cash:
             raise ValueError(
-                f"Invalid amount: {withdrawal_value}. It can't exceed your cash amount {self.cash}.\n"
+                f"Not enough cash: you tried to withdraw {withdrawal_value} and you have {self.cash}.\n"
             )
 
         self.cash = self.cash - withdrawal_value
