@@ -42,14 +42,18 @@ Choose an option: """)
         match option:
             case "1":
                 try:
-                    cash_deposited = ask_number()
+                    cash_deposited = ask_number(
+                        "How much cash do you want to deposit? "
+                    )
                     portfolio.deposit(cash_deposited)
 
                 except ValueError as e:
                     aviso = str(e)
             case "2":
                 try:
-                    cash_withdrawn = ask_number()
+                    cash_withdrawn = ask_number(
+                        "How much cash do you want to withdraw? "
+                    )
                     portfolio.withdraw(cash_withdrawn)
 
                 except ValueError as e:

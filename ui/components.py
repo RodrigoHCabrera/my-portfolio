@@ -12,14 +12,14 @@ def alert(aviso):
     return aviso
 
 
-def ask_number():
+def ask_number(question):
     os.system("clear")
 
-    amount = input("Enter the quantity: ")
+    value = input(question)
 
     try:
-        amount = Decimal(amount)
+        value = Decimal(value)
 
-        return amount
+        return value
     except InvalidOperation as exc:
         raise ValueError("Enter a valid number (use . for decimals!)\n") from exc

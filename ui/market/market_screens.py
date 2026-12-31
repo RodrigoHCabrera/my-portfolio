@@ -71,7 +71,7 @@ Choose an option: """)
         match option:
             case "1":
                 try:
-                    quantity = ask_number()
+                    quantity = ask_number(f"How much {asset.name} do you want to buy? ")
                     portfolio.buy(asset, quantity)
 
                     aviso = f"Bought {quantity} {asset.name}!\n"
