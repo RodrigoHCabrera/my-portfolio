@@ -60,7 +60,7 @@ def menu_asset(asset: Asset, portfolio: Portfolio):
                 f"\nYour position: {asset_position.quantity} @ {asset_position.avg_price:.2f}"
             )
 
-        print(f"Cash available: {portfolio.cash}")
+        print(f"Cash available: {portfolio.cash:.2f}")
 
         option = input("""
 1.Buy
